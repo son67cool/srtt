@@ -1,0 +1,90 @@
+#include <stdio.h>
+#include <locale.h>
+
+#define N 1000
+
+double max_position_element(double* ptr_array, int n, int type);
+
+int main()
+{
+    setlocale(LC_ALL, "Russian");
+
+    double array[N];
+    int n, type;
+    double max;
+
+    printf("Введите размер массива: ");
+    scanf_s("%d", &n);
+
+    if (n <= 0 || n > N)
+    {
+        printf("Неверный размер массива!\n");
+        return 1;
+    }
+
+    printf("Введите элементы массива:\n");
+
+    for (int i = 0; i < n; i++)
+    {
+        scanf_s("%lf", &array[i]);
+    }
+
+    printf("\nМассив:\n");
+
+    for (int i = 0; i < n; i++)
+    {
+        printf("%.2lf ", array[i]);
+    }
+
+    printf("\n\nВыберите позиции:\n");
+    printf("0 - четные\n");
+    printf("1 - нечетные\n");
+    printf("Ваш выбор: ");
+
+    scanf_s("%d", &type);
+
+    if (type != 0 && type != 1)
+    {
+        printf("Неверный тип!\n");
+        return 1;
+    }
+
+    if (type == 0 && n < 2)
+    {
+        printf("Нет элементов на четных позициях!\n");
+        return 1;
+    }
+
+    max = max_position_element(array, n, type);
+
+    printf("\nМаксимальное значение: %.2lf\n", max);
+
+    return 0;
+}
+
+
+double max_position_element(double* ptr_array, int n, int type)
+{
+    int start;
+
+    if (type == 0)
+    {
+        start = 1;
+    }
+    else
+    {
+        start = 0;
+    }
+
+    double max = ptr_array[start];
+
+    for (int i = start + 2; i < n; i += 2)
+    {
+        if (ptr_array[i] > max)
+        {
+            max = ptr_array[i];
+        }
+    }
+
+    return max;
+}
