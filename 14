@@ -6,12 +6,6 @@
 
 #define N 1000
 
-// Прототипы функций
-double* full_elements(double* ptr_array, int n);
-int put_elements(double* ptr_array, int n);
-double calc_elements(double* ptr_array, int n);
-double sum_elements(double* ptr_array, int begin, int end);
-int find_element(double* ptr_array, int n, double element);
 
 int main()
 {
@@ -32,19 +26,19 @@ int main()
         return 1;
     }
 
-    // Заполнение массива
+   
     full_elements(array, size);
 
-    // Вывод массива
+    
     printf("\nИсходный массив:\n");
     put_elements(array, size);
 
-    // Задание 1. Сумма после минимального по модулю элемента
+    
     sum = calc_elements(array, size);
 
     printf("\nСумма элементов после минимального по модулю: %.2lf\n", sum);
 
-    // Задание 2. Сумма элементов на заданном интервале
+   
     printf("\nВведите begin и end: ");
     scanf_s("%d %d", &begin, &end);
 
@@ -58,7 +52,7 @@ int main()
         printf("Ошибка! Неверный интервал.\n");
     }
 
-    // Задание 2. Поиск элемента
+   
     printf("\nВведите число для поиска: ");
     scanf_s("%lf", &element);
 
@@ -76,7 +70,7 @@ int main()
     return 0;
 }
 
-// Функция заполнения массива
+
 double* full_elements(double* ptr_array, int n)
 {
     srand((unsigned int)time(NULL));
@@ -89,7 +83,7 @@ double* full_elements(double* ptr_array, int n)
     return ptr_array;
 }
 
-// Функция вывода массива
+
 int put_elements(double* ptr_array, int n)
 {
     for (int i = 0; i < n; i++)
@@ -102,13 +96,13 @@ int put_elements(double* ptr_array, int n)
     return 0;
 }
 
-// Функция обработки массива
+
 double calc_elements(double* ptr_array, int n)
 {
     int min_index = 0;
     double sum = 0;
 
-    // Поиск минимального по модулю элемента
+    
     for (int i = 1; i < n; i++)
     {
         if (fabs(ptr_array[i]) < fabs(ptr_array[min_index]))
@@ -120,7 +114,7 @@ double calc_elements(double* ptr_array, int n)
     printf("\nМинимальный по модулю элемент: %.2lf\n",
         ptr_array[min_index]);
 
-    // Суммирование элементов после него
+    
     for (int i = min_index + 1; i < n; i++)
     {
         sum += ptr_array[i];
@@ -129,7 +123,7 @@ double calc_elements(double* ptr_array, int n)
     return sum;
 }
 
-// Функция суммы элементов от begin до end
+
 double sum_elements(double* ptr_array, int begin, int end)
 {
     double sum = 0;
@@ -142,7 +136,7 @@ double sum_elements(double* ptr_array, int begin, int end)
     return sum;
 }
 
-// Функция поиска элемента
+
 int find_element(double* ptr_array, int n, double element)
 {
     for (int i = 0; i < n; i++)
@@ -152,6 +146,20 @@ int find_element(double* ptr_array, int n, double element)
             return i;
         }
     }
+
+
+printf("\nВведите тип позиций (0 - четные, 1 - нечетные): ");
+scanf_s("%d", &type);
+
+if ((type == 0 && size >= 2) || (type == 1 && size >= 1))
+{
+    max = max_position_element(array, size, type);
+    printf("Максимальный элемент на выбранных позициях: %.2lf\n", max);
+}
+else
+{
+    printf("Ошибка! Нет элементов на выбранных позициях.\n");
+}
 
     return -1;
 }
