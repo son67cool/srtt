@@ -4,12 +4,83 @@
 #include <time.h>
 
 
-void fill_matrix(int** A, int n, int m, int choice);
-void print_matrix(int** A, int n, int m);
+void fill_matrix(int** A, int n, int m, int choice) {
+
+    if (choice == 1) {
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
+
+
+                printf("Введите элемент [%d][%d]: ",
+                    i + 1, j + 1);
+                scanf_s("%d", &A[i][j]);
+            }
+        }
+    }
+
+    else if (choice == 2) {
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
+                A[i][j] = rand() % 21 - 10;
+            }
+        }
+    }
+}
+
+
+void print_matrix(int** A, int n, int m) {
+
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < m; j++) {
+            printf("%d ", A[i][j]);
+        }
+        printf("\n");
+    }
+}
+
+
 void find_max_element(int** A, int n, int m,
-    int* maxelement, int* maxstr, int* maxstol);
-void swap_rows(int** A, int m, int row1, int row2);
-void swap_columns(int** A, int n, int col1, int col2);
+    int* maxelement, int* maxstr, int* maxstol) {
+
+    *maxelement = A[0][0];
+    *maxstr = 0;
+    *maxstol = 0;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < m; j++) {
+
+            if (abs(A[i][j]) > abs(*maxelement)) {
+                *maxelement = A[i][j];
+                *maxstr = i;
+                *maxstol = j;
+            }
+        }
+    }
+}
+
+
+void swap_rows(int** A, int m, int row1, int row2) {
+
+    int temp;
+
+    for (int j = 0; j < m; j++) {
+        temp = A[row1][j];
+        A[row1][j] = A[row2][j];
+        A[row2][j] = temp;
+    }
+}
+
+
+void swap_columns(int** A, int n, int col1, int col2) {
+
+    int temp;
+
+    for (int i = 0; i < n; i++) {
+        temp = A[i][col1];
+        A[i][col1] = A[i][col2];
+        A[i][col2] = temp;
+    }
+}
 
 int main() {
     setlocale(LC_ALL, "Russian");
@@ -148,80 +219,3 @@ int main() {
 }
 
 
-void fill_matrix(int** A, int n, int m, int choice) {
-
-    if (choice == 1) {
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < m; j++) {
-
-
-                printf("Введите элемент [%d][%d]: ",
-                    i + 1, j + 1);
-                scanf_s("%d", &A[i][j]);
-            }
-        }
-    }
-
-    else if (choice == 2) {
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < m; j++) {
-                A[i][j] = rand() % 21 - 10;
-            }
-        }
-    }
-}
-
-
-void print_matrix(int** A, int n, int m) {
-
-    for (int i = 0; i < n; i++) {
-        for (int j = 0; j < m; j++) {
-            printf("%d ", A[i][j]);
-        }
-        printf("\n");
-    }
-}
-
-
-void find_max_element(int** A, int n, int m,
-    int* maxelement, int* maxstr, int* maxstol) {
-
-    *maxelement = A[0][0];
-    *maxstr = 0;
-    *maxstol = 0;
-
-    for (int i = 0; i < n; i++) {
-        for (int j = 0; j < m; j++) {
-
-            if (abs(A[i][j]) > abs(*maxelement)) {
-                *maxelement = A[i][j];
-                *maxstr = i;
-                *maxstol = j;
-            }
-        }
-    }
-}
-
-
-void swap_rows(int** A, int m, int row1, int row2) {
-
-    int temp;
-
-    for (int j = 0; j < m; j++) {
-        temp = A[row1][j];
-        A[row1][j] = A[row2][j];
-        A[row2][j] = temp;
-    }
-}
-
-
-void swap_columns(int** A, int n, int col1, int col2) {
-
-    int temp;
-
-    for (int i = 0; i < n; i++) {
-        temp = A[i][col1];
-        A[i][col1] = A[i][col2];
-        A[i][col2] = temp;
-    }
-}
