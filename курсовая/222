@@ -3,11 +3,10 @@
 #include <stdlib.h>
 #include <time.h>
 
-/* Прототипы функций */
+
 void fill_matrix(int** A, int n, int m, int choice);
 void print_matrix(int** A, int n, int m);
-void find_max_element(int** A, int n, int m,
-    int* maxelement, int* maxstr, int* maxstol);
+void find_max_element(int** A, int n, int m, int* maxelement, int* maxstr, int* maxstol);
 void swap_rows(int** A, int m, int row1, int row2);
 void swap_columns(int** A, int n, int col1, int col2);
 
